@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理会社向け 24時間メンテナンスアウトソーシング | 住まいのホットライン24</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans JP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/90 backdrop-blur-md">
+        <div class="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-2">
+                <!-- SVG Logo -->
+                <svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+                <span class="text-lg font-black tracking-wider text-slate-900 sm:text-xl">住まいのホットライン<span class="text-blue-600">24</span></span>
+            </div>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#problems" class="hover:text-blue-600 transition">抱える課題</a>
+                <a href="#features" class="hover:text-blue-600 transition">当社の強み</a>
+                <a href="#services" class="hover:text-blue-600 transition">対応範囲</a>
+                <a href="#simulator" class="hover:text-blue-600 transition">料金・効果シミュレーション</a>
+                <a href="#faq" class="hover:text-blue-600 transition">よくある質問</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-200 hover:bg-blue-700 hover:shadow-none transition">
+                    無料相談・資料請求
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="inline-flex md:hidden items-center justify-center p-2 rounded-md text-slate-600 hover:text-blue-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden border-b border-slate-200 bg-white md:hidden">
+            <div class="space-y-1 px-4 pt-2 pb-4 text-base font-medium">
+                <a href="#problems" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 hover:text-blue-600">抱える課題</a>
+                <a href="#features" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 hover:text-blue-600">当社の強み</a>
+                <a href="#services" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 hover:text-blue-600">対応範囲</a>
+                <a href="#simulator" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 hover:text-blue-600">シミュレーション</a>
+                <a href="#faq" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100 hover:text-blue-600">よくある質問</a>
+                <a href="#contact" class="block rounded-md bg-blue-600 px-3 py-2 text-center text-white font-bold hover:bg-blue-700">無料相談・資料請求</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-blue-50 via-slate-50 to-white py-16 sm:py-24 lg:py-32">
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.blue.100),white)] opacity-40"></div>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Text Area -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-4 py-1.5 text-xs sm:text-sm font-semibold text-blue-800">
+                        <span class="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse"></span>
+                        不動産管理会社様向け特別パッケージ
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+                        管理会社の<span class="text-blue-600 underline decoration-teal-400 decoration-wavy">夜間・休日負担をゼロ</span>に。<br class="hidden sm:inline">
+                        入居者満足を高める24h駆けつけ
+                    </h1>
+                    <p class="mx-auto lg:mx-0 max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed">
+                        深夜の水漏れ、鍵紛失、設備の突発トラブルを、プロの受付から提携メンテ業者の手配・駆けつけまでワンストップ代行。管理会社様の残業と精神的ストレスを劇的に減らします。
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-blue-600 px-8 py-4 text-base font-bold text-white shadow-xl shadow-blue-200 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-300 transition-all transform hover:-translate-y-0.5">
+                            無料相談・見積もり依頼
+                            <svg class="ml-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                        </a>
+                        <a href="#simulator" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-white border-2 border-slate-200 px-8 py-4 text-base font-bold text-slate-700 hover:bg-slate-50 transition-all">
+                            効果シミュレーターを試す
+                        </a>
+                    </div>
+                    <!-- Badges -->
+                    <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200 max-w-md mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-black text-blue-600">24h</p>
+                            <p class="text-xs text-slate-500 font-medium">365日完全対応</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-black text-blue-600">95%</p>
+                            <p class="text-xs text-slate-500 font-medium">入居者即時対応率</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="text-2xl sm:text-3xl font-black text-blue-600">100社+</p>
+                            <p class="text-xs text-slate-500 font-medium">導入管理会社数</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic / Hero Image -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md">
+                        <!-- Decorative shapes -->
+                        <div class="absolute -top-4 -left-4 w-72 h-72 bg-teal-400 rounded-full filter blur-2xl opacity-20 animate-blob"></div>
+                        <div class="absolute -bottom-4 -right-4 w-72 h-72 bg-blue-400 rounded-full filter blur-2xl opacity-20 animate-blob animation-delay-2000"></div>
+                        
+                        <!-- Premium Dashboard card mock -->
+                        <div class="relative bg-white rounded-3xl shadow-2xl p-6 border border-slate-100">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="flex h-3 w-3 rounded-full bg-emerald-500"></span>
+                                    <span class="text-sm font-bold text-slate-700">深夜の緊急対応ステータス</span>
+                                </div>
+                                <span class="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded font-semibold">稼働中</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="p-3 bg-slate-50 rounded-xl flex items-start gap-3">
+                                    <div class="p-2 bg-rose-50 text-rose-600 rounded-lg">
+                                        💧
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between">
+                                            <h4 class="text-xs font-bold text-slate-800">102号室 水漏れトラブル</h4>
+                                            <span class="text-[10px] bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded font-bold">緊急出動中</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-1">受付：02:14 / 駆けつけ業者手配済み（02:25到着予定）</p>
+                                    </div>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl flex items-start gap-3">
+                                    <div class="p-2 bg-amber-50 text-amber-600 rounded-lg">
+                                        🔑
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between">
+                                            <h4 class="text-xs font-bold text-slate-800">305号室 鍵紛失による解錠</h4>
+                                            <span class="text-[10px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">作業完了</span>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-1">現地身元確認完了、解錠・スマートキー交換対応完了</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Live feed representation -->
+                            <div class="mt-6 p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
+                                <p class="text-xs opacity-90 font-medium">翌朝の管理会社画面</p>
+                                <p class="text-sm font-bold mt-1">「今朝はメールを確認するだけで業務完了。深夜の電話対応はゼロでした！」</p>
+                                <div class="flex items-center gap-2 mt-3">
+                                    <div class="h-6 w-6 rounded-full bg-white/20 flex items-center justify-center text-xs">👤</div>
+                                    <span class="text-xs opacity-75">某マンション管理会社 担当者様</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems" class="py-20 sm:py-28 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-blue-600 uppercase">Current Challenges</h2>
+                <p class="text-2xl sm:text-3xl font-black text-slate-900">
+                    管理会社の経営層・現場スタッフの皆様、<br>
+                    こんな「深夜・休日トラブル」に限界を感じていませんか？
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 sm:mt-16">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 relative group hover:shadow-xl hover:border-blue-100 transition duration-300">
+                    <span class="absolute top-6 right-6 text-3xl opacity-30 select-none">🚨</span>
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl font-bold mb-6">01</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">夜間・休日関係なく鳴り響くコール</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        「水が出ない」「騒音がうるさい」など、プライベートな時間も電話に追われ、スタッフの精神的負担と残業代が増え続けている。
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 relative group hover:shadow-xl hover:border-blue-100 transition duration-300">
+                    <span class="absolute top-6 right-6 text-3xl opacity-30 select-none">🛠️</span>
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl font-bold mb-6">02</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">手配漏れ・業者連絡の大きな手間</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        一次受付を他社コールセンターに任せても、結局「業者への手配指示」は自社に戻ってきてしまい、二度手間で解決に時間がかかる。
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 relative group hover:shadow-xl hover:border-blue-100 transition duration-300">
+                    <span class="absolute top-6 right-6 text-3xl opacity-30 select-none">😢</span>
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl font-bold mb-6">03</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">現場スタッフの疲弊・離職に直結</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        24時間対応の重圧からスタッフが精神的に疲弊し、離職の主な原因に。新しい人材の採用・教育コストも重くのしかかる。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Transition Banner -->
+            <div class="mt-16 p-8 rounded-3xl bg-blue-50 border border-blue-100 text-center max-w-4xl mx-auto">
+                <p class="text-lg sm:text-xl font-bold text-blue-900">
+                    これらすべての課題を、「住まいのホットライン24」が丸ごと解決します。
+                </p>
+                <p class="text-sm text-blue-700 mt-2">
+                    電話の一次受託から、指定メンテナンス業者の緊急駆けつけ手配、進捗管理まで一括で引き受けます。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strengths / Features Section -->
+    <section id="features" class="py-20 sm:py-28 bg-slate-50">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-blue-600 uppercase">Our Strengths</h2>
+                <p class="text-2xl sm:text-3xl font-black text-slate-900">
+                    住まいのホットライン24が選ばれる3つの強み
+                </p>
+                <p class="text-slate-500 text-sm sm:text-base">
+                    ただの電話代行ではありません。管理会社の一員としてオーナー・入居者をサポートします。
+                </p>
+            </div>
+
+            <div class="space-y-16 sm:space-y-24 mt-16">
+                <!-- Strength 1 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                    <div class="space-y-6">
+                        <span class="text-xs font-black text-blue-600 uppercase tracking-widest bg-blue-100 px-3.5 py-1 rounded-full">POINT 01</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900">
+                            「ただの取次ぎ」は卒業。<br>ワンストップで緊急業者を自動出動
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            入居者様からの入電をキャッチしたら、あらかじめヒアリングしたルールに基づき、緊急を要する場合は当社提携のメンテナンススタッフ、または貴社指定の水道屋・鍵屋へ即座に出動を手配。管理スタッフ様へ夜中の架電をすることはありません。
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-700 font-medium">
+                            <li class="flex items-center gap-2">
+                                <span class="text-emerald-500">✓</span> 貴社お抱えの指定業者への自動連携可能
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-emerald-500">✓</span> 日本全国どこでもカバーする駆けつけネットワーク
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-emerald-500">✓</span> 軽微なトラブルは、電話によるセルフ復旧誘導で解決
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 bg-white rounded-3xl border border-slate-100 shadow-xl">
+                        <!-- Custom comparison flow design -->
+                        <div class="space-y-6">
+                            <div class="relative pl-6 border-l-2 border-red-200">
+                                <span class="absolute -left-[9px] top-0 flex h-4 w-4 rounded-full bg-red-400 items-center justify-center text-[10px] text-white font-bold">✕</span>
+                                <h4 class="text-xs font-bold text-red-600">他社の一般的なコールセンター</h4>
+                                <p class="text-xs text-slate-500 mt-1">「水漏れの受付をしました。翌朝、管理会社様よりご連絡いたします」→ 入居者に不満が残り、管理スタッフも翌朝大慌て。</p>
+                            </div>
+                            <div class="relative pl-6 border-l-2 border-emerald-400">
+                                <span class="absolute -left-[9px] top-0 flex h-4 w-4 rounded-full bg-emerald-500 items-center justify-center text-[10px] text-white font-bold">✓</span>
+                                <h4 class="text-sm font-bold text-emerald-600">住まいのホットライン24</h4>
+                                <p class="text-xs text-slate-700 mt-1">「水漏れですね。二次被害を防ぐため元栓の場所をご案内します。併せて30分以内に応急修理業者を現地に手配いたしました！」</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strength 2 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center lg:flex-row-reverse">
+                    <div class="lg:order-2 space-y-6">
+                        <span class="text-xs font-black text-blue-600 uppercase tracking-widest bg-blue-100 px-3.5 py-1 rounded-full">POINT 02</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900">
+                            不要な出動を60%削減。<br>高度なトラブル判別スキル
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            「エアコンが動かない」「お湯が出ない」といった連絡に対し、ブレーカーの確認や、ガスメーターの復帰ボタン操作などを電話越しに優しく丁寧にアドバイス。専門マニュアルにより、無駄な緊急出動費用の発生を徹底的に抑えます。
+                        </p>
+                        <div class="p-4 bg-white rounded-2xl border border-slate-100 flex items-center gap-4">
+                            <div class="h-12 w-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xl">💡</div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-500">不稼働出動（無駄な駆けつけ）削減率</p>
+                                <p class="text-lg font-black text-slate-900">平均 58.4% 削減の実績</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:order-1 p-8 bg-white rounded-3xl border border-slate-100 shadow-xl flex flex-col justify-center">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                                <span class="text-xs font-bold text-slate-600">よくある「セルフ復旧可能」な事例</span>
+                                <span class="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded">不稼働削減</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 bg-slate-50 rounded-xl">
+                                    <p class="text-xs font-bold text-slate-800">ガス給湯器エラー</p>
+                                    <p class="text-[10px] text-slate-500 mt-1">ガスメーターの安全装置遮断によるもの。電話で復帰方法を案内し解決。</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl">
+                                    <p class="text-xs font-bold text-slate-800">エアコンが冷えない</p>
+                                    <p class="text-[10px] text-slate-500 mt-1">フィルターの目詰まりや運転モード違いの確認。電話で解決。</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl">
+                                    <p class="text-xs font-bold text-slate-800">居室の突然の停電</p>
+                                    <p class="text-[10px] text-slate-500 mt-1">契約アンペア超過によるブレーカー落ち。位置と操作方法を案内し解決。</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-xl">
+                                    <p class="text-xs font-bold text-slate-800">サッシ・ドアの異音</p>
+                                    <p class="text-[10px] text-slate-500 mt-1">簡単なボルト調整や潤滑案内等で初期応急。不要な夜間出動を回避。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strength 3 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+                    <div class="space-y-6">
+                        <span class="text-xs font-black text-blue-600 uppercase tracking-widest bg-blue-100 px-3.5 py-1 rounded-full">POINT 03</span>
+                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900">
+                            翌朝メールを見るだけ。<br>詳細なリアルタイム進捗管理システム
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            夜間・休日に発生した入電内容や作業進捗は、当社のクラウド管理システム上で即時共有。翌朝の始業時に、誰がどんな対応を行い、現在どうなっているかが一目で確認できるレポートを送付するため、申し送り作業の手間は一切ありません。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full font-medium">Excel/CSVエクスポート可能</span>
+                            <span class="text-xs bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full font-medium">オーナーへの報告書自動出力</span>
+                            <span class="text-xs bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full font-medium">LINE/Slack等チャットツール連携可能</span>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white rounded-3xl border border-slate-100 shadow-xl">
+                        <!-- Custom visual mockup of cloud system dashboard -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                <h4 class="text-xs font-black text-slate-700">【翌朝自動送信】夜間応急対応日報</h4>
+                                <span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded">2026/06/29 09:00</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="p-3 bg-slate-50 rounded-lg text-xs space-y-1">
+                                    <div class="flex justify-between font-bold">
+                                        <span class="text-slate-800">コーポ旭 201号室 (水漏れ)</span>
+                                        <span class="text-emerald-600">対応完了</span>
+                                    </div>
+                                    <p class="text-slate-500 text-[11px]">対応者：アクア緊急チーム / 時間：01:10〜01:45</p>
+                                    <p class="text-slate-600 mt-1">給水管パッキン劣化による漏水。一時パッキン交換による応急処置完了。本復旧工事の見積書を添付します。</p>
+                                </div>
+                                <div class="p-3 bg-slate-50 rounded-lg text-xs space-y-1">
+                                    <div class="flex justify-between font-bold">
+                                        <span class="text-slate-800">メゾンエスポワール 405号室 (鍵紛失)</span>
+                                        <span class="text-emerald-600">対応完了</span>
+                                    </div>
+                                    <p class="text-slate-500 text-[11px]">対応者：ロックサポート / 時間：23:40〜00:15</p>
+                                    <p class="text-slate-600 mt-1">鍵を紛失して中に入れないとの事。現地にて公的身分証確認。シリンダー交換にて解錠完了。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 sm:py-28 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-blue-600 uppercase">Service Scope</h2>
+                <p class="text-2xl sm:text-3xl font-black text-slate-900">
+                    管理物件のあらゆる突発トラブルに対応
+                </p>
+                <p class="text-slate-500 text-sm sm:text-base">
+                    一般住戸から共用部の異常まで、網羅的なサービス範囲をカバーしています。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12 sm:mt-16">
+                <!-- Services Card 1 -->
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition-all duration-300">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4">💧</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">水まわりの緊急修理</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        キッチン・トイレ・浴室の水漏れ、排水管の詰まりなどの応急処置。二次被害を最小限に抑えるよう、到着までに入居者への元栓操作案内も徹底します。
+                    </p>
+                </div>
+                <!-- Services Card 2 -->
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition-all duration-300">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4">🔑</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">鍵・セキュリティ紛失対応</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        鍵の紛失や盗難による解錠、シリンダーの破錠・交換、暗証番号式ドアロックのシステム不具合。現地での厳格な本人確認プロセスを含めて対応。
+                    </p>
+                </div>
+                <!-- Services Card 3 -->
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition-all duration-300">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4">⚡</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">電気・ガス・給湯器不具合</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        居室の突然の停電、お湯が出ないトラブル、ガス漏れ通報。専門的な一次切り分けを行い、危険度や必要性に応じた緊急手配を行います。
+                    </p>
+                </div>
+                <!-- Services Card 4 -->
+                <div class="p-6 rounded-2xl border border-slate-100 bg-slate-50 hover:bg-white hover:shadow-xl transition-all duration-300">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl mb-4">🏢</div>
+                    <h3 class="text-base font-bold text-slate-900 mb-2">共用部異常・不審物・騒音</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        共用灯の消灯、エレベーター警報、不審物、入居者間の騒音トラブルの一時受付。警察への通報アドバイスなど、状況に合わせた適切で円滑な初期行動。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulator Section (Interactive Pricing & Savings Calculator) -->
+    <section id="simulator" class="py-20 sm:py-28 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(35rem_35rem_at_bottom,theme(colors.blue.950),theme(colors.slate.900))] opacity-85"></div>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Area -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="text-xs font-bold tracking-widest text-blue-400 uppercase">Cost & Effect Simulator</h2>
+                    <h3 class="text-2xl sm:text-3xl font-black tracking-tight">導入効果＆料金シミュレーター</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        管理物件の戸数に応じて、当サービス導入により「どれだけスタッフの対応時間が浮くか」「費用がどのくらいになるか」を瞬時に算出します。
+                    </p>
+                    <div class="bg-slate-800/50 border border-slate-700/50 p-5 rounded-2xl space-y-3">
+                        <h4 class="text-xs font-bold text-teal-400 flex items-center gap-1.5">
+                            <span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span>
+                            戸当たり課金（サブスクモデル）
+                        </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            月々一戸あたりコーヒー約1杯分の料金で、24時間の安心と自社スタッフの健全な労働環境を手に入れることができます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive Calculator Area -->
+                <div class="lg:col-span-7 bg-white text-slate-800 p-6 sm:p-8 rounded-3xl shadow-2xl border border-slate-700/10">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="range-units" class="block text-sm font-bold text-slate-700 mb-2 flex justify-between">
+                                <span>現在の管理戸数</span>
+                                <span class="text-blue-600 font-black"><span id="units-display">500</span> 戸</span>
+                            </label>
+                            <input type="range" id="range-units" min="50" max="5000" step="50" value="500" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>50戸</span>
+                                <span>1,000戸</span>
+                                <span>3,000戸</span>
+                                <span>5,000戸</span>
+                            </div>
+                        </div>
+
+                        <!-- Result grid -->
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+                            <!-- Left Result: Savings -->
+                            <div class="bg-blue-50/50 border border-blue-100 p-4 rounded-2xl">
+                                <span class="text-[10px] text-blue-600 font-bold block mb-1">削減できる深夜労働時間（年間）</span>
+                                <span class="text-xl sm:text-2xl font-black text-blue-900" id="hours-saved">150</span>
+                                <span class="text-xs text-slate-500 font-medium">時間 / 年</span>
+                            </div>
+                            <!-- Right Result: Est. Cost -->
+                            <div class="bg-teal-50/50 border border-teal-100 p-4 rounded-2xl">
+                                <span class="text-[10px] text-teal-600 font-bold block mb-1">月々の安心委託プラン（概算）</span>
+                                <span class="text-xl sm:text-2xl font-black text-teal-900" id="price-est">75,000</span>
+                                <span class="text-xs text-slate-500 font-medium">円 / 月</span>
+                            </div>
+                        </div>
+
+                        <!-- Impact statement -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                            <p class="text-xs text-slate-600">
+                                💡 年間約 <strong class="text-blue-600 text-sm font-black" id="cost-saved">375,000円</strong> 相当のスタッフ人件費＋休日出勤手当が削減可能です。
+                            </p>
+                        </div>
+
+                        <div class="text-center">
+                            <a href="#contact" class="inline-flex w-full justify-center items-center rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-200 hover:bg-blue-700 transition">
+                                この条件で詳しい見積もりを請求する（無料）
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Flow Section -->
+    <section class="py-20 sm:py-28 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <h2 class="text-xs font-bold tracking-widest text-blue-600 uppercase">Onboarding Flow</h2>
+                <p class="text-2xl sm:text-3xl font-black text-slate-900">
+                    ご契約から運用開始までの4つのステップ
+                </p>
+                <p class="text-slate-500 text-sm sm:text-base">
+                    平均2週間〜1ヶ月でスムーズに導入いただけます。専任サポートが設計を担当します。
+                </p>
+            </div>
+
+            <!-- Flow steps vertical / horizontal grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mt-12 sm:mt-16 relative">
+                <!-- Step 1 -->
+                <div class="relative bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <div class="absolute -top-4 left-6 h-8 w-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center shadow-lg shadow-blue-200">1</div>
+                    <h3 class="text-base font-bold text-slate-900 mt-2 mb-2">ヒアリング・ご相談</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        現在の管理戸数、夜間対応でお困りの現状、すでにお付き合いのある修繕業者様のリストなどをお伺いし、最適なプランを立てます。
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <div class="absolute -top-4 left-6 h-8 w-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center shadow-lg shadow-blue-200">2</div>
+                    <h3 class="text-base font-bold text-slate-900 mt-2 mb-2">お見積もり・ご契約</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        戸数に基づき明確な料金システムをご提示。ご納得いただき、各種契約のお手続きを進めさせていただきます。
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <div class="absolute -top-4 left-6 h-8 w-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center shadow-lg shadow-blue-200">3</div>
+                    <h3 class="text-base font-bold text-slate-900 mt-2 mb-2">専用対応ルールの設計</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        「〇〇円以上の修理は必ず事前連絡する」などの緊急度別の判断フローや、駆けつけに関する詳細マニュアルを共同作成します。
+                    </p>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative bg-slate-50 p-6 rounded-2xl border border-slate-100">
+                    <div class="absolute -top-4 left-6 h-8 w-8 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center shadow-lg shadow-emerald-200">4</div>
+                    <h3 class="text-base font-bold text-slate-900 mt-2 mb-2">運用開始・安心サポート</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        管理会社様の窓口転送または専用の案内ダイヤルを設定し、当夜より運用をスタート。入居者の生活と貴社の日常を守ります。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Accordion) -->
+    <section id="faq" class="py-20 sm:py-28 bg-slate-50">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-12 sm:mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-blue-600 uppercase">Frequently Asked Questions</h2>
+                <p class="text-2xl sm:text-3xl font-black text-slate-900">
+                    よくある質問
+                </p>
+            </div>
+
+            <!-- Accordion container -->
+            <div class="space-y-4">
+                <!-- Item 1 -->
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full text-left px-6 py-5 flex items-center justify-between font-bold text-slate-900 hover:text-blue-600 transition focus:outline-none">
+                        <span>Q. すでに関係のある地元の水道屋さんなどの提携業者を手配してもらうことは可能ですか？</span>
+                        <span class="faq-icon text-slate-400 transition-transform duration-300">▼</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        A. はい、大歓迎です。事前ヒアリングの際に地元の設備業者様の連絡先リストをお預かりし、優先的に手配するようにマニュアル設定いたします。
+                        その業者が営業時間外または動けない場合に限り、当社の全国駆けつけネットワークから予備業者を派遣する、といったハイブリッドな設定も可能です。
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full text-left px-6 py-5 flex items-center justify-between font-bold text-slate-900 hover:text-blue-600 transition focus:outline-none">
+                        <span>Q. 管理物件の戸数が少ない（100戸以下など）のですが、契約可能でしょうか？</span>
+                        <span class="faq-icon text-slate-400 transition-transform duration-300">▼</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        A. はい、可能です。当社は戸数50戸からお選びいただけるコンパクトな最低保証プランをご用意しております。
+                        規模の小さい個人管理会社様、スタートアップ期の管理会社様も安心してお問い合わせください。
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full text-left px-6 py-5 flex items-center justify-between font-bold text-slate-900 hover:text-blue-600 transition focus:outline-none">
+                        <span>Q. 高額な出張費用や勝手な修繕がされる心配はありませんか？</span>
+                        <span class="faq-icon text-slate-400 transition-transform duration-300">▼</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        A. ご安心ください。出動時の修理予算条件を事前に契約書・マニュアルで厳格に定めます。
+                        （例：「応急処置費用が15,000円を超える場合は深夜でも指定担当者に承認の確認を行う」、あるいは「夜間はすべて応急止水のみに留め、本工事手配は翌朝に管理会社様側で判断する」など。）
+                        勝手な追加施工や不透明な請求が行われることは一切ありません。
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-sm">
+                    <button class="faq-toggle w-full text-left px-6 py-5 flex items-center justify-between font-bold text-slate-900 hover:text-blue-600 transition focus:outline-none">
+                        <span>Q. 契約前に一度詳細な相談やオンライン打ち合わせはできますか？</span>
+                        <span class="faq-icon text-slate-400 transition-transform duration-300">▼</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
+                        A. はい、お気軽にお申し付けください。ZoomやGoogle Meet等のオンライン会議ツールにて、現状の夜間コールの統計や予算感に合わせた個別プランのご提案・ヒアリングを実施いたします。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Generation Contact Section -->
+    <section id="contact" class="py-20 sm:py-28 bg-white">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6">
+            <div class="text-center space-y-4 mb-12">
+                <h2 class="text-xs font-bold tracking-widest text-blue-600 uppercase">Contact</h2>
+                <p class="text-2xl sm:text-3xl font-black text-slate-900">
+                    無料相談・資料請求・お見積もり依頼
+                </p>
+                <p class="text-slate-500 text-sm max-w-lg mx-auto">
+                    導入のご相談だけでなく、まずはパンフレットのみのダウンロードや、概算お見積もりのご依頼だけでも歓迎です。
+                </p>
+            </div>
+
+            <!-- Beautiful styled Form -->
+            <form id="lead-form" class="bg-slate-50 border border-slate-100 rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">会社名 <span class="text-rose-500 text-xs">（必須）</span></label>
+                        <input type="text" required placeholder="例：〇〇不動産株式会社" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-600 focus:outline-none bg-white transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">ご担当者名 <span class="text-rose-500 text-xs">（必須）</span></label>
+                        <input type="text" required placeholder="例：鈴木 太郎" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-600 focus:outline-none bg-white transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">メールアドレス <span class="text-rose-500 text-xs">（必須）</span></label>
+                        <input type="email" required placeholder="例：contact@example.com" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-600 focus:outline-none bg-white transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">電話番号 <span class="text-rose-500 text-xs">（必須）</span></label>
+                        <input type="tel" required placeholder="例：03-1234-5678" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-600 focus:outline-none bg-white transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">お問い合わせ目的 <span class="text-rose-500 text-xs">（必須）</span></label>
+                        <select required class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-600 focus:outline-none bg-white transition">
+                            <option value="">選択してください</option>
+                            <option value="1">詳細資料（パンフレット）ダウンロード希望</option>
+                            <option value="2">お見積もり・導入プラン提案希望</option>
+                            <option value="3">オンライン個別相談を希望</option>
+                            <option value="4">その他</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">現在の管理戸数（おおよそ）</label>
+                        <input type="number" placeholder="例：500" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-600 focus:outline-none bg-white transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">ご相談内容やメッセージ <span class="text-slate-400 text-xs">（任意）</span></label>
+                    <textarea rows="4" placeholder="現在の夜間対応に関する課題や、ご希望される対応内容などがございましたら自由にご記入ください。" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-blue-600 focus:outline-none bg-white transition"></textarea>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" required id="privacy-check" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 mt-1 cursor-pointer">
+                    <label for="privacy-check" class="text-xs text-slate-500 leading-normal cursor-pointer select-none">
+                        当社の「<a href="#" class="text-blue-600 underline">個人情報の取り扱いについて</a>」に同意の上、送信します。
+                    </label>
+                </div>
+
+                <div class="pt-2 text-center">
+                    <button type="submit" class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-blue-600 px-12 py-4 text-base font-bold text-white shadow-lg shadow-blue-200 hover:bg-blue-700 hover:shadow-none transition-all transform hover:-translate-y-0.5">
+                        メッセージを送信する
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-slate-800 pb-8">
+                <div class="flex items-center gap-2">
+                    <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    <span class="text-lg font-black tracking-wider text-white">住まいのホットライン<span class="text-blue-500">24</span></span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-xs font-semibold">
+                    <a href="#" class="hover:text-white">運営会社について</a>
+                    <a href="#" class="hover:text-white">個人情報保護方針</a>
+                    <a href="#" class="hover:text-white">情報セキュリティ基準</a>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 text-xs text-slate-500">
+                <p>© 2026 Sumai Hotline 24. All rights reserved.</p>
+                <p>住まいのホットライン24：〇〇コミュニケーションズ株式会社 運営</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Form Success Custom Modal -->
+    <div id="success-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="relative bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl border border-slate-100 transform transition-all">
+            <!-- Modal Body -->
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-6">✓</div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">送信が完了しました！</h3>
+            <p class="text-sm text-slate-500 leading-relaxed mb-6">
+                お問い合わせありがとうございます。いただいたメール宛てに、まずは自動返信メールとパンフレットダウンロード用URLをお送りいたしました。
+                担当者より1営業日以内にご連絡差し上げます。
+            </p>
+            <button id="close-modal-btn" class="w-full inline-flex items-center justify-center rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-slate-800 transition">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Area for LP Interaction -->
+    <script>
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const rangeUnits = document.getElementById('range-units');
+        const unitsDisplay = document.getElementById('units-display');
+        const hoursSaved = document.getElementById('hours-saved');
+        const priceEst = document.getElementById('price-est');
+        const costSaved = document.getElementById('cost-saved');
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        const leadForm = document.getElementById('lead-form');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on nav link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Calculator Logic
+        function updateCalculator() {
+            const units = parseInt(rangeUnits.value);
+            unitsDisplay.textContent = units.toLocaleString();
+
+            // 1. Hours Saved calculation:
+            // Est: 1 unit generates ~0.02 emergency calls/month = 0.24 calls/year.
+            // Avg staff time spent per case (calling back, coordination, owner report) = 2.5 hours.
+            // Formula: units * 0.24 * 2.5
+            const calculatedHours = Math.round(units * 0.24 * 2.5);
+            hoursSaved.textContent = calculatedHours.toLocaleString();
+
+            // 2. Pricing Estimation (Scale-based pricing model)
+            // 50-300 units: 200 yen/unit
+            // 301-1000 units: 150 yen/unit
+            // 1001-3000 units: 120 yen/unit
+            // >3000 units: 100 yen/unit
+            let ratePerUnit = 200;
+            if (units > 3000) {
+                ratePerUnit = 100;
+            } else if (units > 1000) {
+                ratePerUnit = 120;
+            } else if (units > 300) {
+                ratePerUnit = 150;
+            }
+            const estimatedPrice = units * ratePerUnit;
+            priceEst.textContent = estimatedPrice.toLocaleString();
+
+            // 3. Cost Saved in labor (Assuming average hourly cost of overtime/holiday pay + overhead is 2,500 yen)
+            const calculatedCostSaved = calculatedHours * 2500;
+            costSaved.textContent = calculatedCostSaved.toLocaleString() + '円';
+        }
+
+        rangeUnits.addEventListener('input', updateCalculator);
+        // Initialize once
+        updateCalculator();
+
+        // FAQ Accordion Toggle
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('.faq-icon');
+
+                // Toggle visibility
+                content.classList.toggle('hidden');
+
+                // Toggle icon rotation
+                if (content.classList.contains('hidden')) {
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Custom Modal Lead Form Submit Handling
+        leadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Trigger animation or success state
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            leadForm.reset();
+        });
+
+        // Close Modal Handling
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        });
+
+        // Close Modal if clicking outside the modal dialog box
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.add('hidden');
+                successModal.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
